@@ -4,9 +4,16 @@ plugins {
     id "dev.flutter.flutter-gradle-plugin"
 }
 
+def pmReleaseStore = System.getenv("PM_UPLOAD_STORE_FILE")
+def pmReleaseStorePassword = System.getenv("PM_UPLOAD_STORE_PASSWORD")
+def pmReleaseKeyAlias = System.getenv("PM_UPLOAD_KEY_ALIAS")
+def pmReleaseKeyPassword = System.getenv("PM_UPLOAD_KEY_PASSWORD")
+def pmCanSignRelease = [pmReleaseStore, pmReleaseStorePassword, pmReleaseKeyAlias, pmReleaseKeyPassword].every { it != null && !it.isEmpty() }
+
 android {
     namespace = "com.parivarmitra.customer"
-    compileSdk = flutter.compileSdkVersion
+    // Google Play requires Android 16 / API 36 for new apps in 2026.
+    compileSdk = 36
     ndkVersion = flutter.ndkVersion
 
     compileOptions {
@@ -16,19 +23,37 @@ android {
     kotlinOptions { jvmTarget = JavaVersion.VERSION_17.toString() }
 
     defaultConfig {
-        applicationId = "com.parivarmitra.customer"
-        minSdk = 23
-        targetSdk = flutter.targetSdkVersion
+        applicationId = "com.parivarmitra"
+        minSdkVersion = flutter.minSdkVersion
+        targetSdk = 36
         versionCode = flutter.versionCode
         versionName = flutter.versionName
     }
 
+    signingConfigs {
+        release {
+            if (pmCanSignRelease) {
+                storeFile = file(pmReleaseStore)
+                storePassword = pmReleaseStorePassword
+                keyAlias = pmReleaseKeyAlias
+                keyPassword = pmReleaseKeyPassword
+            }
+        }
+    }
+
     buildTypes {
         release {
-            signingConfig = signingConfigs.debug
+            // Never use the debug key for a production Play Store upload.
+            if (pmCanSignRelease) signingConfig = signingConfigs.release
             minifyEnabled false
             shrinkResources false
         }
     }
 }
 flutter { source = "../.." }
+
+gradle.taskGraph.whenReady { graph ->
+    if (graph.allTasks.any { it.path.toLowerCase().contains('release') } && !pmCanSignRelease) {
+        throw new GradleException('Release signing variables are missing. See RELEASE-GUIDE.md.')
+    }
+}

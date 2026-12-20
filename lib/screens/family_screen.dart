@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import '../core/app_strings.dart';
 import '../state/session_controller.dart';
 import '../widgets/pm_widgets.dart';
+import 'family_entry_screen.dart';
 
 class FamilyScreen extends StatefulWidget {
   const FamilyScreen({super.key});
@@ -26,96 +27,16 @@ class _FamilyScreenState extends State<FamilyScreen> {
     });
   }
 
-  Future<void> addPerson() async {
-    final name = TextEditingController();
-    final relationship = TextEditingController();
-    final area = TextEditingController();
-
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(AppStrings.t(context.read<SessionController>().language, 'addFamilyMember')),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(controller: name, decoration: InputDecoration(labelText: AppStrings.t(context.read<SessionController>().language, 'name'))),
-            const SizedBox(height: 10),
-            TextField(controller: relationship, decoration: InputDecoration(labelText: AppStrings.t(context.read<SessionController>().language, 'relationship'))),
-            const SizedBox(height: 10),
-            TextField(controller: area, decoration: InputDecoration(labelText: AppStrings.t(context.read<SessionController>().language, 'area'))),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(AppStrings.t(context.read<SessionController>().language, 'cancel'))),
-          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: Text(AppStrings.t(context.read<SessionController>().language, 'save'))),
-        ],
-      ),
+  Future<void> openEntry({required bool property}) async {
+    final saved = await Navigator.push<bool>(
+      context,
+      MaterialPageRoute(builder: (_) => FamilyEntryScreen(property: property)),
     );
-
-    if (ok == true) {
-      try {
-        await context.read<SessionController>().api.post(
-          '/family/beneficiaries',
-          body: {
-            'name': name.text,
-            'relationship': relationship.text,
-            'area': area.text,
-            'city': 'Pune',
-          },
-        );
-        refresh();
-      } catch (e) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.read<SessionController>().friendlyError(e))));
-        }
-      }
-    }
-
-    name.dispose();
-    relationship.dispose();
-    area.dispose();
+    if (saved == true && mounted) refresh();
   }
 
-  Future<void> addProperty() async {
-    final name = TextEditingController();
-    final address = TextEditingController();
-
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (dialogContext) => AlertDialog(
-        title: Text(AppStrings.t(context.read<SessionController>().language, 'addProperty')),
-        content: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            TextField(controller: name, decoration: InputDecoration(labelText: AppStrings.t(context.read<SessionController>().language, 'propertyName'))),
-            const SizedBox(height: 10),
-            TextField(controller: address, maxLines: 3, decoration: InputDecoration(labelText: AppStrings.t(context.read<SessionController>().language, 'address'))),
-          ],
-        ),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(dialogContext, false), child: Text(AppStrings.t(context.read<SessionController>().language, 'cancel'))),
-          FilledButton(onPressed: () => Navigator.pop(dialogContext, true), child: Text(AppStrings.t(context.read<SessionController>().language, 'save'))),
-        ],
-      ),
-    );
-
-    if (ok == true) {
-      try {
-        await context.read<SessionController>().api.post(
-          '/family/properties',
-          body: {'property_name': name.text, 'address': address.text},
-        );
-        refresh();
-      } catch (e) {
-        if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.read<SessionController>().friendlyError(e))));
-        }
-      }
-    }
-
-    name.dispose();
-    address.dispose();
-  }
+  Future<void> addPerson() => openEntry(property: false);
+  Future<void> addProperty() => openEntry(property: true);
 
   @override
   Widget build(BuildContext context) {
@@ -151,7 +72,8 @@ class _FamilyScreenState extends State<FamilyScreen> {
               children: [
                 SectionTitle(
                   t('people'),
-                  trailing: IconButton.filledTonal(onPressed: addPerson, icon: const Icon(Icons.add)),
+                  trailing: IconButton.filledTonal(
+                      onPressed: addPerson, icon: const Icon(Icons.add)),
                 ),
                 const SizedBox(height: 10),
                 PmCard(
@@ -159,14 +81,22 @@ class _FamilyScreenState extends State<FamilyScreen> {
                       ? EmptyState(t('familyEmpty'))
                       : Column(
                           children: people.map((item) {
-                            final person = (item as Map).cast<String, dynamic>();
-                            final personName = (person['name'] ?? '?').toString();
+                            final person =
+                                (item as Map).cast<String, dynamic>();
+                            final personName =
+                                (person['name'] ?? '?').toString();
                             final area = (person['area'] ?? '').toString();
                             return ListTile(
                               contentPadding: EdgeInsets.zero,
-                              leading: CircleAvatar(child: Text(personName.substring(0, 1).toUpperCase())),
-                              title: Text(personName, style: const TextStyle(fontWeight: FontWeight.w800)),
-                              subtitle: Text('${person['relationship'] ?? t('familyDefault')}${area.isNotEmpty ? ' · $area' : ''}'),
+                              leading: CircleAvatar(
+                                  child: Text(personName
+                                      .substring(0, 1)
+                                      .toUpperCase())),
+                              title: Text(personName,
+                                  style: const TextStyle(
+                                      fontWeight: FontWeight.w800)),
+                              subtitle: Text(
+                                  '${person['relationship'] ?? t('familyDefault')}${area.isNotEmpty ? ' · $area' : ''}'),
                             );
                           }).toList(),
                         ),
@@ -174,7 +104,8 @@ class _FamilyScreenState extends State<FamilyScreen> {
                 const SizedBox(height: 18),
                 SectionTitle(
                   t('properties'),
-                  trailing: IconButton.filledTonal(onPressed: addProperty, icon: const Icon(Icons.add)),
+                  trailing: IconButton.filledTonal(
+                      onPressed: addProperty, icon: const Icon(Icons.add)),
                 ),
                 const SizedBox(height: 10),
                 PmCard(
@@ -182,13 +113,16 @@ class _FamilyScreenState extends State<FamilyScreen> {
                       ? EmptyState(t('propertyEmpty'))
                       : Column(
                           children: properties.map((item) {
-                            final property = (item as Map).cast<String, dynamic>();
+                            final property =
+                                (item as Map).cast<String, dynamic>();
                             return ListTile(
                               contentPadding: EdgeInsets.zero,
-                              leading: const CircleAvatar(child: Icon(Icons.home_outlined)),
+                              leading: const CircleAvatar(
+                                  child: Icon(Icons.home_outlined)),
                               title: Text(
                                 (property['property_name'] ?? '').toString(),
-                                style: const TextStyle(fontWeight: FontWeight.w800),
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.w800),
                               ),
                               subtitle: Text(
                                 (property['address'] ?? '').toString(),

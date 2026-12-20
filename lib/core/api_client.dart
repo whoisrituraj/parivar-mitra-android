@@ -22,7 +22,9 @@ class ApiClient {
   Future<dynamic> patch(String path,{Map<String,dynamic>? body,bool auth=true})=>_send('PATCH',path,body:body,auth:auth);
   Future<dynamic> _send(String method,String path,{Map<String,String>? query,Map<String,dynamic>? body,bool auth=true,bool retry=true}) async {
     final headers=await _headers(auth:auth);late http.Response r;final uri=_u(path,query);
-    if(method=='GET')r=await _http.get(uri,headers:headers);else if(method=='PATCH')r=await _http.patch(uri,headers:headers,body:jsonEncode(body??{}));else r=await _http.post(uri,headers:headers,body:jsonEncode(body??{}));
+    if(method=='GET') {
+      r=await _http.get(uri,headers:headers);
+    } else if (method == 'PATCH') { r = await _http.patch(uri, headers: headers, body: jsonEncode(body ?? {})); } else { r = await _http.post(uri, headers: headers, body: jsonEncode(body ?? {})); }
     Map<String,dynamic> json={};try{json=(jsonDecode(r.body) as Map).cast<String,dynamic>();}catch(_){throw ApiException('invalid_response','The server returned an invalid response.',r.statusCode);}
     if(r.statusCode==401&&auth&&retry&&path!='/auth/refresh'){if(await refresh()){return _send(method,path,query:query,body:body,auth:auth,retry:false);}}
     if(r.statusCode<200||r.statusCode>=300||json['ok']!=true){final e=(json['error'] as Map?)?.cast<String,dynamic>()??{};throw ApiException(e['code']?.toString()??'request_failed',e['message']?.toString()??'Something went wrong.',r.statusCode);}
@@ -30,6 +32,6 @@ class ApiClient {
   }
   Future<bool> refresh() async {
     final refresh=await store.read('refresh_token');if(refresh==null)return false;
-    try{final d=await post('/auth/refresh',auth:false,body:{'refresh_token':refresh,'device_id':await store.deviceId(),'platform':'android','app_version':AppConfig.appVersion});final s=(d['session'] as Map).cast<String,dynamic>();await store.write('access_token',s['access_token']?.toString());await store.write('refresh_token',s['refresh_token']?.toString());return true;}catch(_){await store.clearSession();return false;}
+    try{final d=await post('/auth/refresh',auth:false,body:{'refresh_token':refresh,'device_id':await store.deviceId(),'platform':AppConfig.platform,'app_version':AppConfig.appVersion});final s=(d['session'] as Map).cast<String,dynamic>();await store.write('access_token',s['access_token']?.toString());await store.write('refresh_token',s['refresh_token']?.toString());return true;}catch(_){await store.clearSession();return false;}
   }
 }

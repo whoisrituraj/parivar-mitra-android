@@ -1,5 +1,6 @@
 import 'dart:math';
 import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'config.dart';
 
 class SecureStore {
   const SecureStore();
@@ -11,7 +12,7 @@ class SecureStore {
     var id=await read('device_id');
     if(id!=null&&id.isNotEmpty)return id;
     final r=Random.secure();final b=List<int>.generate(20,(_)=>r.nextInt(256));
-    id='android-${DateTime.now().microsecondsSinceEpoch}-${b.map((e)=>e.toRadixString(16).padLeft(2,'0')).join()}';
+    id='${AppConfig.platform}-${DateTime.now().microsecondsSinceEpoch}-${b.map((e)=>e.toRadixString(16).padLeft(2,'0')).join()}';
     await write('device_id',id);return id;
   }
 }
