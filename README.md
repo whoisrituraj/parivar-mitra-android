@@ -1,6 +1,8 @@
 # Parivar Mitra · Coordinating family support from a distance
 
-**Android customer app · Product case study**  
+**Android app · Version 1.2.2 (build 6)**
+
+The public source below is the earlier Android V1 snapshot (1.0.0, build 1).  
 [Rituraj Srivastava](https://github.com/whoisrituraj) · [Parivar Mitra](https://www.parivarmitra.com/) · [Android V1 source](lib/) · [Build guide](#build-prerequisites)
 
 Imagine arranging help for a parent in Pune while you live abroad. You can describe what they need, but you still need to know who will follow up, what the service will cost and whether the work was completed.
