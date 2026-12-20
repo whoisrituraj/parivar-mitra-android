@@ -1,7 +1,7 @@
 # Parivar Mitra · Coordinating family support from a distance
 
 **Android customer app · Product case study**  
-[Rituraj Srivastava](https://github.com/whoisrituraj) · [Parivar Mitra](https://www.parivarmitra.com/) · [Android V1 source](Parivar-Mitra-Android-Customer-App-V1-Source%281%29.zip) · [Build guide](#build-prerequisites)
+[Rituraj Srivastava](https://github.com/whoisrituraj) · [Parivar Mitra](https://www.parivarmitra.com/) · [Android V1 source](lib/) · [Build guide](#build-prerequisites)
 
 Imagine arranging help for a parent in Pune while you live abroad. You can describe what they need, but you still need to know who will follow up, what the service will cost and whether the work was completed.
 
@@ -48,7 +48,9 @@ I’d test a confirmation screen that repeats the requested time, labels it **aw
 
 ## Android source and setup
 
-This repository contains [the Android V1 source ZIP](Parivar-Mitra-Android-Customer-App-V1-Source%281%29.zip), the [API contract](API-CONTRACT.md), [QA report](V5.19-QA-REPORT.md) and [release notes](V5.19-RELEASE-NOTES.md). Extract the ZIP and open the **parivar_mitra_customer** folder containing the Flutter project. Run the commands below from that folder.
+Open the repository root in Android Studio. Start with [the Flutter entry point](lib/main.dart), [customer screens](lib/screens), [Android project](android) or [tests](test). Run the commands below from the repository root.
+
+[API contract](API-CONTRACT.md) · [QA report](V5.19-QA-REPORT.md) · [Release notes](V5.19-RELEASE-NOTES.md) · [Original V1 archive](https://github.com/whoisrituraj/parivar-mitra-android/blob/824f8a956e5542cf876e8d5bf3c0f4e23da57f49/Parivar-Mitra-Android-Customer-App-V1-Source%281%29.zip)
 
 ## Customer app V1
 
@@ -62,7 +64,7 @@ For the original V5.19 backend, deploy the website/API patch and import `Parivar
 
 1. Install a current stable Flutter SDK and Android Studio.
 2. Run `flutter doctor`.
-3. In the extracted project folder run `flutter pub get`.
+3. In the repository root run `flutter pub get`.
 4. Create `android/local.properties` automatically by running Flutter once or set `flutter.sdk=/path/to/flutter`.
 5. Run `flutter analyze`.
 6. Run `flutter test`.
@@ -82,6 +84,6 @@ Mobile request submission enters the existing Admin review workflow. The API ret
 
 ## Source bundle note
 
-The source bundle intentionally does not vendor the Gradle wrapper JAR binary. The GitHub Actions workflow inside the ZIP seeds the standard wrapper from the installed Flutter SDK before analysis/build. On a developer machine, running `flutter create --platforms=android .` with a current Flutter SDK can also restore standard generated wrapper files if needed; preserve the Parivar Mitra package/application settings after regeneration.
+The source bundle intentionally does not vendor the Gradle wrapper JAR binary. The original ZIP includes an optional build workflow. It is inactive here. On a developer machine, running `flutter create --platforms=android .` with a current Flutter SDK can also restore standard generated wrapper files if needed; preserve the Parivar Mitra package/application settings after regeneration.
 
 Customer-facing login remains **email-only**. Phone/mobile login is not part of Android Customer App V1.

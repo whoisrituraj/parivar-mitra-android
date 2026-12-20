@@ -1,0 +1,29 @@
+# Local configuration and credentials
+.env
+.env.*
+*.jks
+*.keystore
+*.p12
+*.pfx
+*.pem
+*.key
+key.properties
+local.properties
+google-services.json
+GoogleService-Info.plist
+**/service-account*.json
+**/serviceAccount*.json
+**/credentials*.json
+
+# Flutter, Android and IDE output
+.dart_tool/
+.flutter-plugins*
+.pub-cache/
+build/
+.gradle/
+.idea/
+*.iml
+*.apk
+*.aab
+*.log
+.DS_Store
