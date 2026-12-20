@@ -11,14 +11,32 @@ I built Parivar Mitra around those questions. I defined the first release, proto
 ## Product walkthrough
 
 <p align="center">
+<img src="01-home.png" width="23%" alt="Home dashboard with quick services in Pune and one active request">
+<img src="02-assistant.png" width="23%" alt="Family assistant accepting a spoken or typed description of the help needed">
+<img src="03-booking.png" width="23%" alt="Booking form for selecting a family member, address and preferred time">
+<img src="04-tracking.png" width="23%" alt="Request timeline showing that the team received the request and will confirm the appointment">
+</p>
+
+*Draft iPhone App Store artwork with sample data. Select any image to view it at full size.*
+
+**Has someone confirmed the appointment?** That’s the question a family member might ask after seeing an active request on the dashboard. In the example above, the timeline shows that the team received the request and still needs to confirm the time.
+
+**[Watch the 14-second Android walkthrough](walkthrough.gif)** · [Open the booking form](book.png)
+
+<details>
+<summary>View the original Flutter screens from Android 1.2.2</summary>
+
+<p align="center">
 <img src="home.png" width="29%" alt="Home dashboard showing a sample appointment request"> &nbsp;
 <img src="assistant.png" width="29%" alt="Assistant with voice and text input and a notice about human confirmation"> &nbsp;
 <img src="timeline.png" width="29%" alt="Sample appointment request showing an estimate, pending date and service timeline">
 </p>
 
-**[Watch the 14-second app walkthrough](walkthrough.gif)** · [Open the booking form](book.png)
+
 
 These are Flutter screen captures from version 1.2.2 with fictional test data. The walkthrough visits the assistant and booking form, then opens an existing request. No live booking or payment takes place.
+
+</details>
 
 ### Where I drew the line for AI
 
