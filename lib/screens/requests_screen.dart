@@ -63,12 +63,14 @@ class _RequestsScreenState extends State<RequestsScreen> {
               child: FutureBuilder<dynamic>(
                   future: future,
                   builder: (c, snap) {
-                    if (snap.connectionState == ConnectionState.waiting)
+                    if (snap.connectionState == ConnectionState.waiting) {
                       return const Center(child: CircularProgressIndicator());
-                    if (snap.hasError)
+                    }
+                    if (snap.hasError) {
                       return Padding(
                           padding: const EdgeInsets.all(18),
                           child: ErrorBox(snap.error.toString()));
+                    }
                     final rows =
                         ((snap.data as Map)['requests'] as List?) ?? [];
                     if (rows.isEmpty) return EmptyState(t('noRequests'));

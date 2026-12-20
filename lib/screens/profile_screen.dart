@@ -46,13 +46,15 @@ class _ProfileScreenState extends State<ProfileScreen> {
         'pincode': pincode.text,
         'emergency_phone': emergency.text
       });
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(content: Text(AppStrings.t(s.language, 'profileSaved'))));
+      }
     } catch (e) {
-      if (mounted)
+      if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
             content: Text(context.read<SessionController>().friendlyError(e))));
+      }
     } finally {
       if (mounted) setState(() => busy = false);
     }
@@ -67,12 +69,14 @@ class _ProfileScreenState extends State<ProfileScreen> {
         body: FutureBuilder<dynamic>(
             future: future,
             builder: (c, snap) {
-              if (snap.connectionState == ConnectionState.waiting)
+              if (snap.connectionState == ConnectionState.waiting) {
                 return const Center(child: CircularProgressIndicator());
-              if (snap.hasError)
+              }
+              if (snap.hasError) {
                 return Padding(
                     padding: const EdgeInsets.all(18),
                     child: ErrorBox(snap.error.toString()));
+              }
               final d = (snap.data as Map).cast<String, dynamic>();
               final u = (d['user'] as Map).cast<String, dynamic>();
               final p = (d['profile'] as Map?)?.cast<String, dynamic>() ?? {};
@@ -129,8 +133,9 @@ class _ProfileScreenState extends State<ProfileScreen> {
                         trailing: const Icon(Icons.chevron_right),
                         onTap: () async {
                           final selected = await LanguageScreen.open(context);
-                          if (mounted && selected != null)
+                          if (mounted && selected != null) {
                             await s.setLanguage(selected);
+                          }
                         },
                       ),
                       const SizedBox(height: 16),

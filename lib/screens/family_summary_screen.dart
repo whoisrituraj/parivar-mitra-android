@@ -28,12 +28,14 @@ class _FamilySummaryScreenState extends State<FamilySummaryScreen> {
         body: FutureBuilder<dynamic>(
             future: future,
             builder: (c, snap) {
-              if (snap.connectionState == ConnectionState.waiting)
+              if (snap.connectionState == ConnectionState.waiting) {
                 return const Center(child: CircularProgressIndicator());
-              if (snap.hasError)
+              }
+              if (snap.hasError) {
                 return Padding(
                     padding: const EdgeInsets.all(18),
                     child: ErrorBox(snap.error.toString()));
+              }
               final d = (snap.data as Map).cast<String, dynamic>();
               final activity = (d['activity'] as List?) ?? [],
                   follow = (d['follow_ups'] as List?) ?? [];

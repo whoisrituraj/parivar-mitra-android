@@ -45,8 +45,9 @@ class _AuthScreenState extends State<AuthScreen> {
             icon: const Icon(Icons.language),
             onPressed: () async {
               final selected = await LanguageScreen.open(context);
-              if (mounted && selected != null)
+              if (mounted && selected != null) {
                 await session.setLanguage(selected);
+              }
             },
           ),
         ],

@@ -45,11 +45,12 @@ class _VoiceInputScreenState extends State<VoiceInputScreen> {
           }
         },
         onError: (_) {
-          if (mounted)
+          if (mounted) {
             setState(() {
               _listening = false;
               _unavailable = true;
             });
+          }
         },
       );
       if (!mounted) return;

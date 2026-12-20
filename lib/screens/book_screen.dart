@@ -89,8 +89,9 @@ class _BookScreenState extends State<BookScreen> {
   }
 
   Future<void> review(List services) async {
-    if (busy || !(form.currentState?.validate() ?? false) || serviceId == null)
+    if (busy || !(form.currentState?.validate() ?? false) || serviceId == null) {
       return;
+    }
     final language = context.read<SessionController>().language;
     String t(String key) => AppStrings.t(language, key);
     final service = services
