@@ -1,23 +1,25 @@
-# Parivar Mitra Customer Android App V1
+# Parivar Mitra · Android
 
-Flutter customer application for Parivar Mitra. This app is **not a WebView**. It uses the Parivar Mitra `/api/v2` bearer-token API and the same production customer/service/request data as the website.
+[Parivar Mitra](https://www.parivarmitra.com/) helps families coordinate services for relatives and properties in India. From one Android app, customers can describe a need by voice or text, submit a request, and follow its progress through review.
 
-## V1 capabilities
+**Flutter · Dart · Android**  
+English · हिन्दी · मराठी
 
-- Email-only OTP sign-in (no mobile-number login)
-- New-customer email verification + profile completion
-- Secure access token + rotating refresh token
-- English / Hindi / Marathi UI foundation
-- Customer Home / Family Command Center
-- AI Family Assistant + speech input
-- Services catalogue
-- Customer request creation
-- My Services + request timeline
-- Family 360: people + properties
-- Notifications
-- Invoices/payment history
-- Monthly NRI/Family Summary
-- Profile/language/security session logout
+[Setup](#backend-requirement) · [Build](#build-prerequisites) · [QA report](V5.19-QA-REPORT.md) · [Release notes](V5.19-RELEASE-NOTES.md)
+
+## How families use the app
+
+| Task | In the app |
+| --- | --- |
+| Set up an account | Verify an email address with a one-time code, complete a profile, and choose a language. |
+| Organize family details | Manage people and properties in Family 360. |
+| Request a service | Browse the catalog or use the AI Family Assistant with speech input. |
+| Follow progress | Check the request timeline in My Services and receive notifications. |
+| Review expenses | Find invoices, payment history, and the monthly family summary. |
+
+## Customer app V1
+
+The Flutter client connects directly to the same service and request data as the website through the `/api/v2` API. It uses a bearer access token and rotating refresh token. Customers can sign out from their profile.
 
 ## Backend requirement
 
