@@ -7,6 +7,18 @@ English · हिन्दी · मराठी
 
 [Setup](#backend-requirement) · [Build](#build-prerequisites) · [QA report](V5.19-QA-REPORT.md) · [Release notes](V5.19-RELEASE-NOTES.md)
 
+## Product decisions
+
+I designed the first Android version around one task. A family member should be able to explain what they need and see what happens next, even when they’re managing a property from another country.
+
+| Decision | Why it matters |
+| --- | --- |
+| Accept voice and text in English, Hindi and Marathi | Families can describe the problem in their own words. |
+| Show an estimate and keep final review with the service team | A request can change in scope. A person confirms the work and payment instructions before the customer pays. |
+| Reuse the website’s request workflow | Customers and staff can follow the same request across mobile and web. |
+
+I prototyped the flows in Figma, built the Flutter client and took it through Google Play closed testing. For the next iteration, I’d measure how many started requests reach review and how often staff need to ask for missing details.
+
 ## How families use the app
 
 | Task | In the app |
