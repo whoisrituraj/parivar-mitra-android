@@ -90,7 +90,13 @@ I’d start with **the share of submitted requests completed with a report avail
 
 I’d test a confirmation screen that repeats the requested time, labels it **awaiting review**, and explains where the next update will appear. I’d compare status enquiries per 100 requests and check whether duplicate submissions increase. A short comprehension test in all three languages would help distinguish a clearer message from a drop in engagement.
 
-[Back to my portfolio](https://github.com/whoisrituraj) · [Marketplace growth at EGARAGI](https://github.com/whoisrituraj/egaragi) · [SwoshsVPN experiments](https://github.com/whoisrituraj/whoisrituraj/blob/main/SwoshsVPN.md)
+### Where I would limit automation
+
+I would keep manual booking available even if the assistant can handle most requests. An incorrect date in a voice message is easy to miss, especially when the person arranging help lives abroad. Before expanding voice support, I would check how often families correct dates and recipients in each language, then review those errors with the service team.
+
+[Sample request requirements](https://github.com/whoisrituraj/product-management-playbook#1-product-requirements) · [Proposed AI release checks](https://github.com/whoisrituraj/product-management-playbook#5-ai-release-policy)
+
+[Back to my portfolio](https://github.com/whoisrituraj) · [Marketplace growth at EGARAGI](https://github.com/whoisrituraj/egaragi) · [SwoshsVPN experiments](https://github.com/whoisrituraj/swoshsvpn)
 
 ## Android source and setup
 
